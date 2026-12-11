@@ -1,5 +1,7 @@
 # Notes
 
+- Live demo: https://rick-and-morty-catalog-xi.vercel.app/
+
 ## Feature 1
 
 ### Prompt
