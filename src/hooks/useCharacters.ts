@@ -13,8 +13,6 @@ export function useCharacters() {
 
   useEffect(() => {
     const controller = new AbortController()
-    // Every run of the effect starts a request, so it owns the loading state.
-    setState({ status: 'loading' })
     fetchCharacters(page, controller.signal)
       .then((data) => {
         if (controller.signal.aborted) return
@@ -35,6 +33,7 @@ export function useCharacters() {
   }, [page, attempt])
 
   const retry = useCallback(() => {
+    setState({ status: 'loading' })
     setAttempt((a) => a + 1)
   }, [])
 
@@ -44,6 +43,7 @@ export function useCharacters() {
     (next: number) => {
       if (!Number.isInteger(next) || next < 1 || next === page) return
       if (totalPages !== undefined && next > totalPages) return
+      setState({ status: 'loading' })
       setPage(next)
     },
     [page, totalPages],
