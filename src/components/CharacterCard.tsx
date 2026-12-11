@@ -1,14 +1,14 @@
-import type { Character, CharacterStatus } from '../api/characters'
+import type { Character } from '../api/characters'
+import { statusColor } from './statusColor'
 
-const statusColor: Record<CharacterStatus, string> = {
-  Alive: 'bg-emerald-500',
-  Dead: 'bg-red-500',
-  unknown: 'bg-slate-400',
+interface Props {
+  character: Character
+  onSelect: (character: Character) => void
 }
 
-export function CharacterCard({ character }: { character: Character }) {
+export function CharacterCard({ character, onSelect }: Props) {
   return (
-    <article className="overflow-hidden rounded-lg bg-white shadow-lg dark:bg-slate-800">
+    <article className="relative overflow-hidden rounded-lg bg-white shadow-lg transition hover:shadow-xl has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-emerald-500 dark:bg-slate-800">
       <img
         src={character.image}
         alt={character.name}
@@ -16,8 +16,14 @@ export function CharacterCard({ character }: { character: Character }) {
         className="aspect-square w-full object-cover"
       />
       <div className="p-4">
-        <h2 className="truncate text-lg font-semibold text-slate-900 dark:text-white">
-          {character.name}
+        <h2 className="text-lg font-semibold text-slate-900 dark:text-white">
+          <button
+            type="button"
+            onClick={() => onSelect(character)}
+            className="block w-full cursor-pointer truncate text-left outline-none after:absolute after:inset-0 after:content-['']"
+          >
+            {character.name}
+          </button>
         </h2>
         <p className="mt-1 flex items-center gap-2 text-sm text-slate-700 dark:text-slate-300">
           <span

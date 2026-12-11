@@ -5,6 +5,10 @@ export interface Character {
   name: string
   status: CharacterStatus
   species: string
+  gender: string
+  origin: { name: string }
+  location: { name: string }
+  episode: string[]
   image: string
 }
 
